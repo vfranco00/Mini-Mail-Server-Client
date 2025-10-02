@@ -1,0 +1,19 @@
+{
+  "name": "mini-mail",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "migrate": "node -e \"import('fs').then(fs=>fs.promises.readdir('./migrations').then(async files=>{const {Pool}=await import('pg');const pool=new Pool({connectionString:process.env.DATABASE_URL});for(const f of files.sort()){const sql=await fs.promises.readFile('./migrations/'+f,'utf-8');console.log('> applying',f);await pool.query(sql);}await pool.end();}))\"",
+    "seed": "node -e \"console.log('Seed opcional via 002_seed.sql (pode registrar usuário pela API).')\""
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^7.0.6",
+    "pg": "^8.12.0"
+  }
+}

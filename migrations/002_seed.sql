@@ -1,0 +1,3 @@
+-- Opcional: você pode popular dados aqui.
+-- Ex.: após registrar um usuário, insira emails de boas-vindas vinculados ao owner_id.
+-- INSERT INTO emails (owner_id, from_addr, to_addr, subject, body) VALUES (...);

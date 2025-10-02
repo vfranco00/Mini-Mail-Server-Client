@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>MiniMail</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 1rem; margin: 0.5rem 0; }
+    input, button, textarea { padding: .6rem; margin: .25rem 0; }
+    .row { display:flex; gap: 1rem; flex-wrap: wrap; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>MiniMail</h1>
+
+  <section id="login">
+    <h2>Login / Registro</h2>
+    <input id="name" placeholder="nome (para registro)" />
+    <input id="email" placeholder="email" />
+    <input id="password" placeholder="senha" type="password" />
+    <div>
+      <button onclick="login()">Entrar</button>
+      <button onclick="register()">Registrar</button>
+    </div>
+    <p id="loginError" style="color:red"></p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="row">
+      <div class="card" style="flex:1; min-width: 280px;">
+        <h3>Usuário</h3>
+        <pre id="me"></pre>
+        <button onclick="logout()">Sair</button>
+      </div>
+      <div class="card" style="flex:2; min-width: 320px;">
+        <h3>Inbox</h3>
+        <div id="emails"></div>
+        <h4>Novo email</h4>
+        <input id="to" placeholder="para" />
+        <input id="subject" placeholder="assunto" />
+        <textarea id="body" placeholder="corpo" rows="4" style="width:100%"></textarea>
+        <button onclick="sendEmail()">Enviar</button>
+      </div>
+      <div class="card" style="flex:1; min-width: 280px;">
+        <h3>Contatos</h3>
+        <div id="contacts"></div>
+        <h4>Adicionar/Atualizar</h4>
+        <input id="cname" placeholder="name" />
+        <input id="cemail" placeholder="email" />
+        <button onclick="upsertContact()">Salvar</button>
+        <h4>Remover</h4>
+        <input id="rname" placeholder="name" />
+        <input id="remail" placeholder="email" />
+        <button onclick="deleteContact()">Remover</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>
